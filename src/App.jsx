@@ -4,6 +4,8 @@ import ContactForm from './components/ContactForm'
 import ContactList from './components/ContactList'
 import Filter from './components/Filter'
 
+
+
 class App extends Component{
   state = {
   contacts: [
@@ -14,6 +16,20 @@ class App extends Component{
   ],
   filter: '',
 }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.contacts !== this.state.contacts) {
+        localStorage.setItem('contacts', JSON.stringify(this.state.contacts));
+    }
+  }
+
+  componentDidMount() {
+    const savedContacts = localStorage.getItem('contacts');
+
+    if (savedContacts) {
+        this.setState({contacts: JSON.parse(savedContacts)});
+    }
+  }
 
  handleAddContacts = (newContact) => {
 
